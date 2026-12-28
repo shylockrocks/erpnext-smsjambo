@@ -1,0 +1,141 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-28 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_section",
+  "enabled",
+  "api_key",
+  "api_base_url",
+  "column_break_conn",
+  "balance",
+  "last_checked",
+  "check_connection",
+  "erpnext_section",
+  "route_erpnext_sms",
+  "keep_log",
+  "test_section",
+  "test_number",
+  "column_break_test",
+  "send_test"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable SmsJambo",
+   "default": "0"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "length": 255,
+   "mandatory_depends_on": "eval:doc.enabled",
+   "description": "Find it in SmsJambo under Developers (https://wave.smsjambo.com/developers)."
+  },
+  {
+   "fieldname": "api_base_url",
+   "fieldtype": "Data",
+   "label": "API Address",
+   "default": "https://wave.smsjambo.com/api/v1",
+   "mandatory_depends_on": "eval:doc.enabled",
+   "description": "Leave as it is, unless your SmsJambo partner gave you another address."
+  },
+  {
+   "fieldname": "column_break_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "balance",
+   "fieldtype": "Data",
+   "label": "Balance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_checked",
+   "fieldtype": "Datetime",
+   "label": "Balance Checked On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_connection",
+   "fieldtype": "Button",
+   "label": "Check Connection and Balance",
+   "depends_on": "eval:doc.enabled"
+  },
+  {
+   "fieldname": "erpnext_section",
+   "fieldtype": "Section Break",
+   "label": "ERPNext SMS",
+   "depends_on": "eval:doc.enabled"
+  },
+  {
+   "fieldname": "route_erpnext_sms",
+   "fieldtype": "Check",
+   "label": "Send all ERPNext SMS through SmsJambo",
+   "default": "1",
+   "description": "Notifications with the SMS channel, SMS Center and the Send SMS buttons. On Frappe 14 and 15 this fills in SMS Settings for you."
+  },
+  {
+   "fieldname": "keep_log",
+   "fieldtype": "Check",
+   "label": "Keep a log of messages sent",
+   "default": "1",
+   "description": "See them in SmsJambo Log."
+  },
+  {
+   "fieldname": "test_section",
+   "fieldtype": "Section Break",
+   "label": "Send a Test SMS",
+   "depends_on": "eval:doc.enabled"
+  },
+  {
+   "fieldname": "test_number",
+   "fieldtype": "Data",
+   "label": "Phone Number",
+   "description": "For example 0772 123 456. A test SMS is charged like any other."
+  },
+  {
+   "fieldname": "column_break_test",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "send_test",
+   "fieldtype": "Button",
+   "label": "Send Test SMS"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SmsJambo",
+ "name": "SmsJambo Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
