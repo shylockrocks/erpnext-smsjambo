@@ -11,6 +11,10 @@ Once it is set up, everything in ERPNext that sends SMS goes through your SmsJam
 
 Messages are charged to your SmsJambo balance at your SmsJambo price, and go out with your account's approved sender ID.
 
+![SmsJambo Settings](docs/screenshot-settings.png)
+
+![SmsJambo Log](docs/screenshot-log.png)
+
 ### What you need
 
 - ERPNext / Frappe version 15 or 16 (version 14 should work too).

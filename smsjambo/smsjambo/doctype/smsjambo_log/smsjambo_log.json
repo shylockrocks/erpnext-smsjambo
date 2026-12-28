@@ -91,7 +91,8 @@
    "fieldname": "message",
    "fieldtype": "Small Text",
    "label": "Message",
-   "read_only": 1
+   "read_only": 1,
+   "in_list_view": 1
   },
   {
    "fieldname": "recipients",
@@ -110,7 +111,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-28 09:00:00.000000",
+ "modified": "2026-12-28 22:30:00.000000",
  "modified_by": "Administrator",
  "module": "SmsJambo",
  "name": "SmsJambo Log",
