@@ -23,15 +23,7 @@ Messages are charged to your SmsJambo balance at your SmsJambo price, and go out
 
 ### Install
 
-On Frappe Cloud, add **SmsJambo SMS** to your site from the Marketplace.
-
-On your own server:
-
-```bash
-bench get-app https://github.com/shylockrocks/erpnext-smsjambo.git
-bench --site your-site.example.com install-app smsjambo
-bench --site your-site.example.com migrate
-```
+Add **SmsJambo SMS** to your site from the Frappe Cloud Marketplace. Running your own server? See [INSTALL.md](INSTALL.md).
 
 ### Set up
 

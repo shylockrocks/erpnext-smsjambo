@@ -227,3 +227,16 @@ def test_send_sms_method_checks_roles():
 	frappe.docs["SMS Settings"].allowed_roles = [Row(role="Sales User")]
 	assert api.send_sms('["0772123456"]', "Hi")["ok"]
 	assert FakeClient.sent[0][0] == ["0772123456"]
+
+
+def test_check_connection_saves_the_balance_on_the_settings(monkeypatch):
+	from smsjambo import api
+
+	class BalanceClient(FakeClient):
+		def balance(self):
+			return {"balance": 245300.0, "currency": "UGX", "account_id": 1}
+
+	monkeypatch.setattr(api, "get_client", lambda settings: BalanceClient("k", "u"))
+	assert api.check_connection() == {"balance": "UGX 245,300"}
+	settings = frappe.docs["SmsJambo Settings"]
+	assert settings.balance == "UGX 245,300" and settings.last_checked is not None

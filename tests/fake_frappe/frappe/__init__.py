@@ -85,7 +85,7 @@ class _DB:
 	def get_single_value(self, doctype, field):
 		return getattr(docs[doctype], field, None)
 
-	def set_value(self, doctype, name, values):
+	def set_single_value(self, doctype, values):
 		for k, v in values.items():
 			setattr(docs[doctype], k, v)
 

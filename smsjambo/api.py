@@ -18,7 +18,7 @@ def check_connection():
 	except SmsJamboError as e:
 		frappe.throw(e.message, title=_("Could not connect"))
 	text = "{} {:,.0f}".format(balance["currency"], balance["balance"])
-	frappe.db.set_value(SETTINGS, SETTINGS, {"balance": text, "last_checked": now_datetime()})
+	frappe.db.set_single_value(SETTINGS, {"balance": text, "last_checked": now_datetime()})
 	return {"balance": text}
 
 
